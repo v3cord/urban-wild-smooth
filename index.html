@@ -90,6 +90,7 @@ em{font-style:normal;color:var(--ember)}
 .readout span{opacity:.7}
 
 section{position:relative;scroll-margin-top:76px}
+.s-hero,.s-places,.s-trips,.s-way{scroll-margin-top:0}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 
 /* 1. Hero melts into the overview */
@@ -285,13 +286,14 @@ footer{background:#1B1A21;color:#BDBAB5;padding:56px 0 40px;font-size:14px;posit
   .hero-intro .lede{font-size:clamp(20px,5.6vw,28px);margin-top:12px}
   .hero-intro p:last-child{display:none}
   .pl-count{top:82px}
-  .pl-shade{background:linear-gradient(0deg,#23222AF2 0,#23222ACC 52%,#23222A4D 100%)}
-  .pl-copy{bottom:max(120px,calc(108px + env(safe-area-inset-bottom,0px)));width:calc(100% - 2*var(--gut))}
+  .pl-shade{background:linear-gradient(0deg,#23222AD9 0%,#23222A99 42%,#23222A1A 75%,#23222A4D 100%)}
+  .pl-copy{bottom:max(72px,calc(56px + env(safe-area-inset-bottom,0px)));width:calc(100% - 2*var(--gut))}
   .pl-name{font-size:clamp(34px,9.5vw,60px);margin:8px 0 8px}
   .pl-meta{margin:0 0 10px;font-size:12px}
   .pl-text{margin:0 0 16px;font-size:15px;line-height:1.45}
+  .s-trips .sticky{padding-top:48px}
   .track-head{width:min(320px,84vw);padding-right:12px}
-  .trip{width:min(310px,82vw);height:min(60vh,460px);padding:22px}
+  .trip{width:min(310px,82vw);height:min(68vh,520px);padding:22px}
   .trip h3{font-size:clamp(28px,7.5vw,42px)}
   .track-end{width:min(280px,78vw)}
   .climb,.season,.faq-wrap,.s-plan .wrap,.orgs{grid-template-columns:1fr}
@@ -615,7 +617,7 @@ footer{background:#1B1A21;color:#BDBAB5;padding:56px 0 40px;font-size:14px;posit
     { n: 'Custom trips', m: ['Anywhere', 'Groups of 6+', 'Your dates'], img: './assets/iim-indore-himalaya.webp', l: '#plan', t: 'Private departures for friends, families and companies, and UrbanWild Lead programs for colleges. Tell us the mountain and we’ll build the trip around your group.' }
   ];
   const plWrap = $('#pl-imgs');
-  plWrap.innerHTML = places.map((p, i) => `<div class="pl-img"><img src="${p.img}" alt="" ${i ? 'loading="lazy"' : ''}></div>`).join('');
+  plWrap.innerHTML = places.map(p => `<div class="pl-img"><img src="${p.img}" alt="" decoding="async"></div>`).join('');
   const plImgs = $$('.pl-img', plWrap);
   $('#places').style.setProperty('--n', places.length);
   $('#pl-n').textContent = String(places.length).padStart(2, '0');
