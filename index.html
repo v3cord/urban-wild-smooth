@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UrbanWild v5 | One continuous climb</title>
 <meta name="description" content="Small-group treks, expeditions and trail runs from India, and a climbing academy in Bengaluru.">
 <meta name="theme-color" content="#F0EEEA">
@@ -25,7 +25,8 @@
 html.lenis,html.lenis body{height:auto}
 .lenis-smooth{scroll-behavior:auto!important}
 .lenis-stopped{overflow:hidden}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -54,8 +55,11 @@ em{font-style:normal;color:var(--ember)}
 .label.split.in::before{opacity:1}
 
 /* Header */
-.head{position:fixed;inset:0 0 auto;z-index:50;height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--gut);color:var(--fg);transition:color .4s}
+.head{position:fixed;inset:0 0 auto;z-index:50;height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--gut);color:var(--fg);transition:color .4s,background .3s,border-color .3s;border-bottom:1px solid transparent}
 .head.light{color:#fff}
+.head.scrolled{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:color-mix(in srgb,var(--fg) 10%,transparent)}
+.head.light.scrolled{background:#23222A99;border-bottom-color:#ffffff1c}
+.head .logo{display:inline-flex;align-items:center;min-height:44px}
 .head .logo img{height:42px;width:auto}
 .head .logo .l{display:none}
 .head.light .logo .l{display:block}
@@ -85,7 +89,7 @@ em{font-style:normal;color:var(--ember)}
 .readout b{display:block;font:500 clamp(28px,3vw,44px)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .readout span{opacity:.7}
 
-section{position:relative}
+section{position:relative;scroll-margin-top:76px}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 
 /* 1. Hero melts into the overview */
@@ -93,11 +97,11 @@ section{position:relative}
 .hero-img{position:absolute;inset:0;clip-path:inset(calc(var(--e,0)*15vh) calc(var(--e,0)*var(--gut)) calc(var(--e,0)*15vh) calc(var(--e,0)*50vw));will-change:clip-path}
 .hero-img img{width:100%;height:100%;object-fit:cover;object-position:72% 60%;transform:scale(calc(1.12 - var(--e,0)*.12))}
 .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#23222A55,transparent 30%,transparent 55%,#23222ACC);opacity:calc(1 - var(--e,0))}
-.hero-title{position:absolute;left:0;right:0;bottom:12vh;text-align:center;color:#fff;opacity:calc(1 - var(--e,0)*2.2);transform:translateY(calc(var(--e,0)*-10vh))}
-.hero-title .label{color:var(--amber)}
-.hero-title .big{font-size:clamp(60px,12.5vw,200px);margin-top:18px}
+.hero-title{position:absolute;left:0;right:0;bottom:max(13vh,96px);padding:0 var(--gut);text-align:center;color:#fff;opacity:calc(1 - var(--e,0)*2.2);transform:translateY(calc(var(--e,0)*-10vh))}
+.hero-title .label{color:var(--amber);text-shadow:0 1px 12px #23222A99}
+.hero-title .big{font-size:clamp(44px,12.5vw,200px);margin-top:18px}
 .hero-title .prep{font-size:.34em;font-weight:400;letter-spacing:-.01em;text-transform:lowercase;opacity:.92}
-.hero-title .sub{display:block;font:500 clamp(16px,1.6vw,22px)/1.3 var(--sans);letter-spacing:-.01em;margin-top:22px}
+.hero-title .sub{display:block;font:500 clamp(15px,1.6vw,22px)/1.3 var(--sans);letter-spacing:-.01em;margin-top:18px;text-shadow:0 1px 10px #23222A99}
 .hero-intro{position:absolute;left:var(--gut);top:50%;width:min(42vw,620px);transform:translateY(-50%)}
 .hero-intro .lede{margin-top:20px}
 .hero-intro p:last-child{margin:28px 0 0;color:var(--muted);max-width:30em}
@@ -114,7 +118,7 @@ section{position:relative}
 
 /* 3. Destinations: each slide wipes up into the next */
 .s-places{height:calc(var(--n,6) * 90vh + 60vh)}
-.pl-img{position:absolute;inset:0;overflow:hidden;clip-path:inset(calc((1 - var(--t,0)) * 100%) 0 0 0)}
+.pl-img{position:absolute;inset:-1px;overflow:hidden;clip-path:inset(calc((1 - var(--t,0)) * 100%) 0 0 0)}
 .pl-img:first-child{clip-path:none}
 .pl-img img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.18 - var(--t,1) * .18))}
 .pl-shade{position:absolute;inset:0;background:linear-gradient(90deg,#23222AE6 0,#23222A99 40%,transparent 75%),linear-gradient(0deg,#23222A99,transparent 40%)}
@@ -264,28 +268,69 @@ footer{background:#1B1A21;color:#BDBAB5;padding:56px 0 40px;font-size:14px;posit
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w{opacity:1;transform:none}}
 @media (max-width:900px){
+  .head{height:64px}
+  .head .logo img{height:34px}
+  .head .btn{display:none}
   .alt{display:none}
+  .readout{top:10px;bottom:auto;right:var(--gut);height:44px;display:flex;flex-direction:column;justify-content:center;padding:0 4px;background:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:51;font-size:11px;line-height:1.15}
+  .readout b{font-size:16px;letter-spacing:-.02em}
+  .readout span{max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .why{grid-template-columns:1fr 1fr}
-  .hero-img{clip-path:inset(calc(var(--e,0)*52vh) var(--gut) calc(var(--e,0)*6vh) var(--gut));clip-path:inset(calc(var(--e,0)*52vh) calc(var(--e,0)*var(--gut)) calc(var(--e,0)*6vh) calc(var(--e,0)*var(--gut)))}
-  .hero-intro{width:auto;right:var(--gut);top:15vh;transform:none}
+  .s-why,.s-climb,.s-seasons,.s-exp,.s-facts{padding:80px 0}
+  .hero-img{clip-path:inset(calc(var(--e,0)*52vh) calc(var(--e,0)*var(--gut)) calc(var(--e,0)*6vh) calc(var(--e,0)*var(--gut)))}
+  .hero-intro{width:auto;right:var(--gut);top:88px;transform:none;opacity:clamp(0,calc(var(--e,0)*3 - .45),1);pointer-events:none}
+  .hero-intro.in{pointer-events:auto}
+  .hero-intro .lede{font-size:clamp(20px,5.6vw,28px);margin-top:12px}
   .hero-intro p:last-child{display:none}
+  .pl-count{top:82px}
+  .pl-shade{background:linear-gradient(0deg,#23222AF2 0,#23222ACC 52%,#23222A4D 100%)}
+  .pl-copy{bottom:32px;width:calc(100% - 2*var(--gut))}
+  .pl-name{font-size:clamp(38px,11vw,72px);margin:12px 0}
+  .track-head{width:min(320px,84vw);padding-right:12px}
+  .trip{width:min(310px,82vw);height:min(60vh,460px);padding:22px}
+  .trip h3{font-size:clamp(28px,7.5vw,42px)}
+  .track-end{width:min(280px,78vw)}
   .climb,.season,.faq-wrap,.s-plan .wrap,.orgs{grid-template-columns:1fr}
-  .card{grid-template-columns:1fr;grid-template-rows:45% 1fr}
+  .pics{height:clamp(300px,78vw,420px)}
+  .pics .a{transform:translateY(calc(var(--p,0) * -20px))}
+  .pics .b{transform:translateY(calc(var(--p,0) * 24px))}
+  .stack{margin-top:36px}
+  .card{position:relative;top:auto;height:auto;margin-bottom:24px;grid-template-columns:1fr;grid-template-rows:auto auto;transform:none!important;filter:none!important}
+  .card img{aspect-ratio:4/3;height:auto}
+  .card div{padding:22px 20px;gap:18px}
+  .card h3{font-size:clamp(24px,6.5vw,34px)}
   .facts{grid-template-columns:1fr 1fr}
   .fact:nth-child(3){padding-left:0;border-left:0}
+  .faq-wrap{margin-top:64px;gap:28px}
   .months{grid-template-columns:repeat(6,1fr)}
-  .way-img{clip-path:inset(calc((1 - var(--e,0)) * 30vh) calc((1 - var(--e,0)) * 14vw))}
-  .head .btn{display:none}
+  .way-img{clip-path:inset(calc((1 - var(--e,0)) * 30vh) calc((1 - var(--e,0)) * 12vw))}
+  .way-pre{top:88px;padding:0 var(--gut)}
+  .way-copy{bottom:44px;padding:0 var(--gut)}
+  .way-copy .big{font-size:clamp(36px,9.5vw,60px)}
+  .s-plan{padding:88px 0 64px}
+  .s-plan::before{background:linear-gradient(180deg,#23222AEB 0,#23222AD9 100%)}
+  .tel{font-size:clamp(28px,8.5vw,44px);margin:20px 0 8px}
 }
 @media (max-width:560px){
   body{font-size:16px}
-  .why{grid-template-columns:1fr;gap:0}
+  .s-why,.s-climb,.s-seasons,.s-exp,.s-facts{padding:64px 0}
+  .why{grid-template-columns:1fr;gap:0;margin-top:40px}
+  .months{grid-template-columns:repeat(4,1fr);margin:32px 0}
+  .months button{min-height:44px;padding:12px 0}
+  .fact{padding:24px 12px 24px 0}
+  .fact + .fact{padding-left:14px}
   .org{grid-template-columns:1fr}
   form{grid-template-columns:1fr}
+  form input,form select,form textarea{min-height:44px}
+  form .btn{width:100%;justify-content:center;min-height:48px}
   .season li{grid-template-columns:64px 1fr}.season .ok{grid-column:2;justify-self:start}
   .climb ul{grid-template-columns:1fr}
-  .readout b{font-size:22px}
-  .readout{bottom:16px;padding:8px 12px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .drawer nav{padding:24px 20px}
+  .drawer li a{font-size:26px;min-height:44px;align-items:center}
+  .hero-title{bottom:max(12vh,88px)}
+  .scroll-cue{bottom:18px}
+  footer{padding:40px 0 max(36px,env(safe-area-inset-bottom,0px))}
+  .foot nav a{display:inline-flex;align-items:center;min-height:44px}
 }
 </style>
 </head>
@@ -611,8 +656,10 @@ footer{background:#1B1A21;color:#BDBAB5;padding:56px 0 40px;font-size:14px;posit
     // 1. Hero: photo shrinks right, overview arrives
     const hp = prog(hero), he = easeIO(clamp(hp / .7));
     hero.style.setProperty('--e', he);
-    if (!introShown && he > .55) { introShown = true; $$('.split', intro).forEach(el => el.classList.add('in')); }
-    if (introShown && he < .2) { introShown = false; $$('.split', intro).forEach(el => el.classList.remove('in')); }
+    const introAt = innerWidth <= 900 ? .3 : .55;
+    if (!introShown && he > introAt) { introShown = true; intro.classList.add('in'); $$('.split', intro).forEach(el => { if (innerWidth <= 900) el.style.setProperty('--step', '20ms'); el.classList.add('in'); }); }
+    if (introShown && he < .2) { introShown = false; intro.classList.remove('in'); $$('.split', intro).forEach(el => el.classList.remove('in')); }
+    head.classList.toggle('scrolled', scrollY > 40);
 
     // 3. Destinations: wipe each photo up over the last
     const pp = prog(placesSec), n = places.length;
@@ -652,11 +699,12 @@ footer{background:#1B1A21;color:#BDBAB5;padding:56px 0 40px;font-size:14px;posit
     document.documentElement.style.setProperty('--bg', mix(hex(a.bg), hex(b.bg), t));
     document.documentElement.style.setProperty('--fg', mix(hex(a.fg), hex(b.fg), t));
 
-    document.body.classList.toggle('at-end', document.querySelector('footer').getBoundingClientRect().top < vh * .85);
+    const atEnd = document.querySelector('footer').getBoundingClientRect().top < vh * .85;
+    document.body.classList.toggle('at-end', atEnd);
 
     // Light chrome over photos
     const cur = t > .5 && nx ? nx : secs[i];
-    const light = cur.dataset.light === 'all' || (cur.dataset.light === 'hero' && he < .45) || (cur.id === 'way' && +way.style.getPropertyValue('--e') > .5) || cur.dataset.fg === '#F0EEEA';
+    const light = atEnd || cur.dataset.light === 'all' || (cur.dataset.light === 'hero' && he < .45) || (cur.id === 'way' && +way.style.getPropertyValue('--e') > .5) || cur.dataset.fg === '#F0EEEA';
     [head, alt, readout].forEach(el => el.classList.toggle('light', light));
 
     // Altitude: interpolate between section tops
