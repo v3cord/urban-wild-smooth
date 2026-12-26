@@ -1,6 +1,19 @@
-# UrbanWild Smooth (v5)
+# UrbanWild (v7)
 
-Standalone UrbanWild v5 site (*"One continuous climb"*), bundled with all local assets and linked Kilimanjaro trip page (`final-palette/trip.html`) for zero-config static deployment on Vercel.
+Standalone static UrbanWild v7 site (6 pages: Home, Expeditions, Climb, For Organisations, Events, About), bundled with all local assets for zero-config static deployment on Vercel.
+
+## Pages
+- `index.html` — Home
+- `expeditions.html` — Expeditions
+- `climb.html` — Climb in Bengaluru
+- `organisations.html` — For Organisations
+- `events.html` — Events
+- `about.html` — About & Contact
+
+## Rebuild HTML
+```bash
+python build.py
+```
 
 ## Deploy on Vercel
 1. Import this repository in Vercel.

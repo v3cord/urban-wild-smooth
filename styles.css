@@ -1,0 +1,170 @@
+/* UrbanWild v7: plain static pages. The only movement is the review cards (reviews.js). */
+:root{
+  --charcoal:#23222A;--bone:#DEDCD8;--paper:#F0EEEA;--sky:#30528B;--orange:#E8692A;--amber:#E5A446;
+  --body:Montserrat,Arial,sans-serif;--display:Anton,Impact,"Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--charcoal);font:500 17px/1.55 var(--body)}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,84px)}
+h2{font-size:clamp(36px,4.6vw,58px)}
+h3{font-size:25px;letter-spacing:.01em}
+.blue{color:var(--sky)}
+.btn{display:inline-block;padding:13px 26px;border-radius:10px;background:var(--orange);color:var(--charcoal);font:400 20px/1.3 var(--display);text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+.btn:hover{background:var(--amber)}
+.btn.dark{background:var(--charcoal);color:#fff}
+.btn.dark:hover{background:var(--sky)}
+
+/* Header */
+.head{background:var(--sky);color:#fff;position:relative;z-index:2}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:96px}
+.head img{height:60px;width:auto}
+.nav ul{display:flex;gap:30px}
+.nav a{font-weight:600;text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}
+.nav a:hover,.nav [aria-current]{border-color:var(--orange)}
+.menu{display:none}
+
+/* Home hero */
+.hero{position:relative;height:min(760px,calc(100vh - 96px));min-height:560px;background:var(--sky) url(assets/kili/ridge-trekkers.webp) 50% 78%/cover;color:#fff;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#1b2c4be0,#1b2c4b99 55%,#1b2c4b00 85%)}
+.hero .wrap{position:relative;padding-top:clamp(48px,9vh,92px)}
+.hero h1{max-width:20ch;margin-inline:auto}
+.hero p{max-width:34em;margin:18px auto 28px;font-size:19px}
+.ridge{position:absolute;left:0;bottom:-1px;width:100%;height:130px;fill:var(--paper)}
+
+/* Four colour panels */
+.offer{padding:44px 0 0;text-align:center}
+.offer h2{margin-bottom:32px}
+.panels{display:grid;grid-template-columns:repeat(4,1fr)}
+.panel{background:var(--c);color:var(--t);text-decoration:none;display:flex;flex-direction:column;min-height:520px}
+.panel .pic{height:290px;background:linear-gradient(transparent 55%,var(--c)),var(--p) center/cover}
+.panel .in{padding:10px 28px 36px;flex:1;display:flex;flex-direction:column;gap:12px}
+.panel h3{font-size:34px}
+.panel span{margin-top:auto;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.panel:hover span{text-decoration-thickness:3px}
+.c-sky{--c:var(--sky);--t:#fff}.c-orange{--c:var(--orange);--t:var(--charcoal)}
+.c-charcoal{--c:var(--charcoal);--t:#fff}.c-amber{--c:var(--amber);--t:var(--charcoal)}
+
+/* Page body: dots like the bolt holes on a climbing wall */
+.wall{background:radial-gradient(circle,#d0ccc6 2px,transparent 2.5px) 0 0/84px 84px}
+.row{padding:88px 0;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.row.top{align-items:start}
+.row.narrow{grid-template-columns:1fr 2fr}
+.text>*+*{margin-top:18px}
+.text p{max-width:36em}
+.block{padding:0 0 88px}
+.block>h2{margin-bottom:28px}
+.block>h2+p{margin:-14px 0 28px;max-width:44em}
+.wall>.block:first-child{padding-top:80px}
+
+/* Photos shaped like climbing holds */
+.hold{width:100%;aspect-ratio:1;object-fit:cover;border-radius:58% 42% 36% 64%/48% 62% 38% 52%}
+.hold.b{border-radius:38% 62% 58% 42%/60% 40% 60% 40%}
+
+/* Numbered steps */
+.steps{display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:78px 1fr;gap:26px;align-items:center;background:var(--bone);padding:18px 26px 18px 18px}
+.steps b{display:grid;place-items:end center;height:72px;padding-bottom:8px;background:var(--sky);color:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);font:400 25px/1 var(--display)}
+.steps strong{display:block;font-size:19px}
+
+/* Question list */
+.qa dt{font-weight:700;font-size:19px}
+.qa dd{margin:4px 0 20px}
+
+/* Plain cards and tables */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.cards>*{background:var(--bone);padding:26px}
+.cards h3{color:var(--sky);margin-bottom:8px}
+.cards p+p{margin-top:10px}
+.cards a{overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;background:var(--bone)}
+th,td{text-align:left;padding:15px 18px;border-bottom:2px solid var(--paper);vertical-align:top}
+thead th{background:var(--sky);color:#fff;font:400 18px/1.3 var(--display);text-transform:uppercase;letter-spacing:.02em}
+tbody th{font-weight:700}
+.after{margin-top:24px}
+
+/* Quote and trust band */
+.band{background:var(--charcoal);color:#fff;padding:72px 0;text-align:center}
+.band blockquote{font:400 clamp(26px,3.2vw,40px)/1.3 var(--display);max-width:25em;margin-inline:auto;text-wrap:balance}
+.band cite{display:block;margin-top:16px;font-style:normal;color:var(--amber);font-weight:600}
+
+/* Home reviews: a row of cards, moved sideways by reviews.js */
+.reviews{padding:20px 0 88px}
+.window{overflow:hidden}
+.track{--n:3;--gap:16px;display:flex;gap:var(--gap)}
+.track figure{flex:0 0 calc((100% - (var(--n) - 1)*var(--gap))/var(--n));display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:30px;background:var(--bone);border-top:6px solid var(--orange)}
+.track blockquote{font:400 25px/1.35 var(--display)}
+.track figcaption{color:var(--sky);font-weight:700}
+
+/* Client logos */
+.trust{text-align:center}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.logos li{display:grid;place-items:center;height:124px;padding:18px;background:#fff}
+.logos img{width:100%;height:88px;object-fit:contain}
+
+/* Inner page title */
+.title{background:var(--c);color:var(--t)}
+.title .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;padding:52px 0}
+.title h1{font-size:clamp(40px,4.9vw,66px)}
+.title p{font-size:19px;max-width:32em;margin:18px 0 26px}
+.title .hold{max-height:400px;aspect-ratio:1.15}
+.c-orange .btn,.c-amber .btn{background:var(--charcoal);color:#fff}
+.c-orange .btn:hover,.c-amber .btn:hover{background:var(--sky)}
+
+/* Footer */
+.foot{background:var(--charcoal);color:#fff;padding:52px 0;border-top:6px solid var(--orange)}
+.foot .wrap{display:grid;grid-template-columns:1fr 1.2fr 1.4fr;gap:48px}
+.foot img{height:76px;width:auto}
+.foot h2{font:700 16px/1.4 var(--body);text-transform:none;color:var(--amber);margin-bottom:8px}
+.foot small{display:block;margin-top:20px;font-size:14px;color:#c9c6c1}
+.foot ul{columns:2}
+.foot li,.foot p{line-height:2}
+
+@media(max-width:900px){
+  .nav{display:none}
+  .menu{display:block}
+  .menu summary{list-style:none;cursor:pointer;padding:12px 0 12px 16px;font:400 22px/1 var(--display);text-transform:uppercase}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu ul{position:absolute;left:0;right:0;top:100%;background:var(--sky);padding:4px 24px 20px;border-top:1px solid #ffffff40}
+  .menu a{display:block;padding:12px 0;font-weight:600;font-size:19px;text-decoration:none}
+  .head .wrap{min-height:80px}.head img{height:50px}
+  .panels,.cards.four{grid-template-columns:1fr 1fr}
+  .panel{min-height:460px}.panel .pic{height:220px}
+  .row,.row.narrow{grid-template-columns:1fr;gap:36px;padding:60px 0}
+  .block{padding-bottom:60px}
+  .wall>.block:first-child{padding-top:60px}
+  .cards,.cards.two{grid-template-columns:1fr}
+  .title .wrap{grid-template-columns:1fr;gap:32px;padding:40px 0}
+  .title .hold{max-height:320px}
+  .foot .wrap{grid-template-columns:1fr;gap:32px}
+  .track{--n:2}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  /* Trip table turns into stacked cards */
+  .trips thead{display:none}
+  .trips,.trips tbody,.trips tr,.trips td,.trips th{display:block}
+  .trips tr{padding:16px 18px;border-bottom:8px solid var(--paper)}
+  .trips td,.trips th{padding:2px 0;border:0}
+  .trips tbody th{font-size:20px}
+  .trips td:empty{display:none}
+  .trips td[data-l]::before{content:attr(data-l) ": ";font-weight:700}
+}
+@media(max-width:560px){
+  .panels,.cards.four{grid-template-columns:1fr}
+  .panel{min-height:0}
+  .track{--n:1}
+  .logos{grid-template-columns:1fr 1fr;gap:12px}
+  .ridge{height:70px}
+  .steps li{grid-template-columns:58px 1fr;gap:16px;padding:14px}
+  .steps b{height:56px;font-size:20px;padding-bottom:6px}
+  th,td{padding:12px 10px;font-size:15px}
+}
+/* Visitors who switch off motion swipe the cards by hand instead */
+@media(prefers-reduced-motion:reduce){.window{overflow-x:auto}}
