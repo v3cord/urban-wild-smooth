@@ -63,11 +63,38 @@ def page(slug, name, desc, body):
 WAITLIST = wa("Hi, I'd like to join the UrbanWild Climb waitlist.")
 
 # ---------------------------------------------------------------- Home
+# Last day, days, month, type, name, place, one line. A card disappears by itself after its last day.
+EVENTS = [
+    ("2027-01-31", "22–31", "January 2027", "Expedition", "Kilimanjaro: Roof of Africa", "Tanzania", "Stand on the roof of Africa, 5,895 m."),
+    ("2027-02-21", "21", "February 2027", "Trail race", "Similipal Wild Ultra", "Similipal National Park, Odisha", "50 km and 25 km through a tiger reserve. 100 runners."),
+    ("2027-03-14", "7–14", "March 2027", "Expedition", "Patagonia: The Last Wild", "Southern Aysén, Chile", "Glacial lagoons, marble caves and a glacier crossing."),
+    ("2027-03-29", "21–29", "March 2027", "Expedition", "South Africa: The Wild South", "South Africa", "A nine-day wilderness journey."),
+    ("2027-05-11", "2–11", "May 2027", "Expedition", "Annapurna Base Camp", "Nepal", "A moderate trek to 4,130 m."),
+]
+
+
+def event_card(end, days, month, kind, name, place, line):
+    race = kind == "Trail race"
+    link = '<a href="events.html">See the race</a>' if race else f'<a href="{wa(f"Hi, I would like to know about {name}.")}">Enquire</a>'
+    first = end == EVENTS[0][0]
+    return f'''<article data-end="{end}"{' class="open"' if first else ""}>
+<button type="button" class="c-{"amber" if race else "sky"}" aria-expanded="{"true" if first else "false"}"><b>{days}</b><span>{month}</span><strong>{name}</strong></button>
+<div class="more"><p class="kind">{kind}</p><h3>{place}</h3><p>{line}</p>{link}</div></article>'''
+
+
 LOGOS = [
     ("tata-power.svg", "Tata Power"), ("tata-motors.svg", "Tata Motors"), ("air-india.svg", "Air India"), ("apollo-tyres.svg", "Apollo Tyres"),
     ("icici-bank.svg", "ICICI Bank"), ("hul.svg", "Hindustan Unilever"), ("itc.svg", "ITC"), ("iim-indore.svg", "IIM Indore"),
     ("iim-calcutta.svg", "IIM Calcutta (Kolkata)"), ("xlri.png", "XLRI"), ("hockey-india.svg", "Hockey India, Indian Women’s Hockey Team"), ("odisha.svg", "Government of Odisha"),
 ]
+
+
+def logo_row(copy=False):
+    """The row is printed twice so the loop has no gap. Screen readers skip the copy."""
+    items = "".join(f'<li><img src="{IMG}logos/{f}" alt="{"" if copy else n}"></li>' for f, n in LOGOS)
+    return f'<ul{" aria-hidden=true" if copy else ""}>{items}</ul>'
+
+
 REVIEWS = [
     ("The hardest thing I have done, and the best planned. The team read my limits better than I did.", "Sonal Goel, IAS officer, Kilimanjaro"),
     ("I signed up for a trek and came back from a leadership course.", "Ankit Kumar, PGP student, IIM Indore"),
@@ -89,6 +116,8 @@ page("index", "UrbanWild | Climb, explore, lead", "Climb in your city. Journey t
     f'<a class="panel c-{c}" href="{s}.html"><div class="pic" style="--p:url({IMG}{p}.webp)"></div><div class="in"><h3>{n}</h3><p>{d}</p><span>{l}</span></div></a>'
     for s, c, p, n, d, l in panels) + f'''</div></section>
 <div class="wall">
+<section class="wrap upcoming"><h2>Upcoming <span class="blue">key events</span></h2>
+<div class="events">{"".join(event_card(*e) for e in EVENTS)}</div></section>
 <section class="wrap row"><div class="text"><h2>Founded by people who have <span class="blue">been there</span></h2>
 <p>Hemant Gupta survived the 2015 Nepal earthquake at Camp 2 on Everest, then summited in 2017. Akanksha Goyal is a climber and high-altitude trekker.</p>
 <p>Both left long careers at the Tata Group and moved to Bengaluru to build UrbanWild full-time.</p>
@@ -104,9 +133,9 @@ page("index", "UrbanWild | Climb, explore, lead", "Climb in your city. Journey t
 {btn("Join the waitlist", WAITLIST)}</div></section>
 <section class="wrap reviews" aria-label="Reviews">
 <div class="window"><div class="track">{"".join(f'<figure><blockquote>“{q}”</blockquote><figcaption>{n}</figcaption></figure>' for q, n in REVIEWS)}</div></div></section>
-<section class="wrap block trust"><h2>Trusted <span class="blue">by</span></h2>
-<ul class="logos">{"".join(f'<li><img src="{IMG}logos/{f}" alt="{n}"></li>' for f, n in LOGOS)}</ul></section>
-</div><script src="reviews.js"></script>''')
+<section class="trust"><h2>Trusted <span class="blue">by</span></h2>
+<div class="logos"><div class="belt">{logo_row()}{logo_row(copy=True)}</div></div></section>
+</div><script src="reviews.js"></script><script src="events.js"></script>''')
 
 # ---------------------------------------------------------------- Expeditions
 trips = [

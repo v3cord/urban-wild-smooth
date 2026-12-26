@@ -1,4 +1,4 @@
-/* UrbanWild v7: plain static pages. The only movement is the review cards (reviews.js). */
+/* UrbanWild v7: plain static pages. The only movement is the event cards (events.js), review cards (reviews.js) and logo row. */
 :root{
   --charcoal:#23222A;--bone:#DEDCD8;--paper:#F0EEEA;--sky:#30528B;--orange:#E8692A;--amber:#E5A446;
   --body:Montserrat,Arial,sans-serif;--display:Anton,Impact,"Arial Narrow",sans-serif;
@@ -96,6 +96,21 @@ tbody th{font-weight:700}
 .band blockquote{font:400 clamp(26px,3.2vw,40px)/1.3 var(--display);max-width:25em;margin-inline:auto;text-wrap:balance}
 .band cite{display:block;margin-top:16px;font-style:normal;color:var(--amber);font-weight:600}
 
+/* Upcoming key events: small tabs, one open at a time (events.js) */
+.upcoming{padding-top:80px}
+.upcoming h2{margin-bottom:28px}
+.events{--tab:150px;--more:340px;display:flex;gap:12px;overflow-x:auto;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--sky) var(--bone)}
+.events article{flex:none;display:flex;width:var(--tab);height:300px;overflow:hidden;background:var(--bone);transition:width .35s ease}
+.events .open{width:calc(var(--tab) + var(--more))}
+.events button{flex:none;width:var(--tab);display:flex;flex-direction:column;align-items:flex-start;padding:20px 16px;border:0;background:var(--c);color:var(--t);font:700 14px/1.4 var(--body);text-align:left;cursor:pointer}
+.events button:focus-visible{outline:3px solid var(--orange);outline-offset:-5px}
+.events b{font:400 40px/1.15 var(--display)}
+.events strong{margin-top:auto;font:400 20px/1.25 var(--display);text-transform:uppercase}
+.more{flex:none;width:var(--more);display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 26px;visibility:hidden}
+.open .more{visibility:visible}
+.more a{margin-top:auto;font-weight:700}
+.kind{font-size:15px}
+
 /* Home reviews: a row of cards, moved sideways by reviews.js */
 .reviews{padding:20px 0 88px}
 .window{overflow:hidden}
@@ -104,11 +119,15 @@ tbody th{font-weight:700}
 .track blockquote{font:400 25px/1.35 var(--display)}
 .track figcaption{color:var(--sky);font-weight:700}
 
-/* Client logos */
-.trust{text-align:center}
-.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.logos li{display:grid;place-items:center;height:124px;padding:18px;background:#fff}
-.logos img{width:100%;height:88px;object-fit:contain}
+/* Client logos: one row gliding left in an endless loop. Change 40s to alter the speed. */
+.trust{padding-bottom:88px;text-align:center}
+.trust h2{margin-bottom:28px}
+.logos{overflow:hidden}
+.belt{display:flex;width:max-content;animation:glide 40s linear infinite}
+.belt ul{display:flex;gap:16px;padding-right:16px}
+.belt li{display:grid;place-items:center;width:200px;height:124px;padding:18px;background:#fff}
+.belt img{width:100%;height:88px;object-fit:contain}
+@keyframes glide{to{transform:translateX(-50%)}}
 
 /* Inner page title */
 .title{background:var(--c);color:var(--t)}
@@ -146,7 +165,6 @@ tbody th{font-weight:700}
   .title .hold{max-height:320px}
   .foot .wrap{grid-template-columns:1fr;gap:32px}
   .track{--n:2}
-  .logos{grid-template-columns:repeat(3,1fr)}
   /* Trip table turns into stacked cards */
   .trips thead{display:none}
   .trips,.trips tbody,.trips tr,.trips td,.trips th{display:block}
@@ -160,11 +178,16 @@ tbody th{font-weight:700}
   .panels,.cards.four{grid-template-columns:1fr}
   .panel{min-height:0}
   .track{--n:1}
-  .logos{grid-template-columns:1fr 1fr;gap:12px}
+  .events{--tab:122px;--more:200px}
+  .events button{padding:18px 12px}
+  .events strong{font-size:18px}
+  .more{padding:18px}
+  .belt li{width:160px;height:108px}
+  .belt img{height:72px}
   .ridge{height:70px}
   .steps li{grid-template-columns:58px 1fr;gap:16px;padding:14px}
   .steps b{height:56px;font-size:20px;padding-bottom:6px}
   th,td{padding:12px 10px;font-size:15px}
 }
-/* Visitors who switch off motion swipe the cards by hand instead */
-@media(prefers-reduced-motion:reduce){.window{overflow-x:auto}}
+/* Visitors who switch off motion swipe the cards and logos by hand instead */
+@media(prefers-reduced-motion:reduce){.window,.logos{overflow-x:auto}.belt{animation:none}.events article{transition:none}.belt [aria-hidden]{display:none}}
