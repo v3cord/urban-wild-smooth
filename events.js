@@ -2,10 +2,19 @@
 // Left alone, the next tab opens every 5 seconds. Events that are over are removed.
 const row = document.querySelector('.events');
 const now = new Date();
-for (const card of [...row.children]) {
+for (const card of document.querySelectorAll('[data-end]')) {
   if (new Date(card.dataset.end + 'T23:59:59') < now) card.remove();
 }
 const tabs = [...row.children];
+
+// The "Next up" card in the hero always shows the soonest event that is not over.
+const nextUp = document.querySelector('.next');
+if (tabs.length) {
+  const { when, label, href } = tabs[0].dataset;
+  nextUp.href = href;
+  nextUp.querySelector('time').textContent = when;
+  nextUp.querySelector('b').textContent = label;
+} else nextUp.remove();
 
 function open(card, scroll) {
   for (const tab of tabs) {

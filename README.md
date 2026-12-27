@@ -1,6 +1,6 @@
-# UrbanWild (v7)
+# UrbanWild (v8)
 
-Standalone static UrbanWild v7 site (6 pages: Home, Expeditions, Climb, For Organisations, Events, About), bundled with all local assets for zero-config static deployment on Vercel.
+Standalone static UrbanWild v8 site (Option E, watercolour — 6 pages: Home, Expeditions, Climb, For Organisations, Events, About), bundled with all local assets for zero-config static deployment on Vercel.
 
 ## Pages
 - `index.html` — Home
