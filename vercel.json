@@ -1,6 +1,14 @@
 {
   "cleanUrls": false,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/index2.html", "destination": "/", "permanent": false },
+    { "source": "/expeditions2.html", "destination": "/expeditions.html", "permanent": false },
+    { "source": "/climb2.html", "destination": "/climb.html", "permanent": false },
+    { "source": "/organisations2.html", "destination": "/organisations.html", "permanent": false },
+    { "source": "/events2.html", "destination": "/events.html", "permanent": false },
+    { "source": "/about2.html", "destination": "/about.html", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
