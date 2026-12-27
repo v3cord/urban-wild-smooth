@@ -127,7 +127,7 @@ panels = [
 ]
 NEXT = next_up(*EVENTS[0][1:6])  # events.js moves this on as each event ends
 page("index", "UrbanWild | Climb, explore, lead", "Climb in your city. Journey to the world’s great ranges.", f'''
-<section class="hero"><picture><source media="(max-width:760px)" srcset="img/falls.webp"><img src="img/falls-wide.webp" alt="A waterfall dropping through thick forest at Similipal" fetchpriority="high"></picture>
+<section class="hero"><picture><source media="(max-width:760px)" srcset="img/falls-card.webp"><img src="img/falls-wide.webp" alt="A waterfall dropping through thick forest at Similipal" fetchpriority="high"></picture>
 <div class="wrap"><h1 class="wide"><span><i aria-hidden="true">01</i>Treks</span> <span><i aria-hidden="true">02</i>Climbs</span> <span><i aria-hidden="true">03</i>Expeditions</span></h1>
 <h1 class="small"><small>From</small> <b>Urban</b> <small>spaces to the</small> <b>Wild</b></h1>
 <p class="wide">From urban spaces to the wild. Climb in your city, journey to the world’s greatest ranges.</p>
