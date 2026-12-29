@@ -1,12 +1,12 @@
-/* Glacier colours for the pages ending in 2 (index2.html, about2.html...). Loads after styles.css and changes colour and clouds only.
+/* v9 index3: blue glacier clouds, dark green text and buttons. Based on glacier colours for the pages ending in 2 (index2.html, about2.html...). Loads after styles.css and changes colour and clouds only.
    The blue gets a little deeper with each cloud down the page, and ends in the navy footer. */
 :root{
-  --snow:#F3F7F8;--glacier:#FCFEFE;--mist:#BFD0D8;--lichen:#6CC6E3;--moss:#234E7A;--basalt:#0E1F2F;--forest:#12304A;--text:#40505D;
+  --snow:#F2F3F0;--glacier:#FBFBF9;--mist:#BFD0D8;--lichen:#6CC6E3;--moss:#47703A;--basalt:#2C2E2F;--forest:#103422;--text:#4F4C47;
   --line:#D3E0E6;
 }
-body{background-image:url(img/paper-ice.webp)}
-.btn:hover{background:#234E7A}
-.next{background:#fcfefeeb}
+body{background:#F2F3F0}
+.btn:hover{background:#47703A}
+.next{background:var(--forest)}
 
 /* Painted cloud band behind a section. Edge pictures sit top and bottom, plain fill between. */
 .offer,.upcoming,.stack,.reviews,.foot,.hero,.title,.band,.inner .wall>*{position:relative}
@@ -17,31 +17,31 @@ body{background-image:url(img/paper-ice.webp)}
   -webkit-mask:url(img/cloud-top.webp) var(--drift,0) 0/var(--wide) var(--edge) repeat-x,url(img/cloud-bottom.webp) var(--drift,0) 100%/var(--wide) var(--edge) repeat-x,linear-gradient(#000,#000) 0 50%/100% calc(100% - 2*var(--edge) + 2px) no-repeat;
   mask:url(img/cloud-top.webp) var(--drift,0) 0/var(--wide) var(--edge) repeat-x,url(img/cloud-bottom.webp) var(--drift,0) 100%/var(--wide) var(--edge) repeat-x,linear-gradient(#000,#000) 0 50%/100% calc(100% - 2*var(--edge) + 2px) no-repeat;
 }
-.offer{--blue:#C3E1EC;padding-bottom:56px}
-.upcoming{--blue:#B2D8E7;--drift:-520px;padding-bottom:72px}
-.stack{--blue:#A1CFE2;--drift:-980px}
-.reviews{--blue:#90C5DC;--drift:-300px;padding-top:88px}
+.offer{--blue:#FBFBF9;padding-bottom:56px}
+.upcoming{--blue:#FBFBF9;--drift:-520px;padding-bottom:72px}
+.stack{--blue:#FBFBF9;--drift:-980px}
+.reviews{--blue:#FBFBF9;--drift:-300px;padding-top:88px}
 .trust{padding-top:112px;padding-bottom:200px}
 .feature{margin-top:150px;margin-bottom:130px}
 .wall>.row:not(.stack){padding-block:150px}
 
 /* Hero: loose cloud behind the waterfall, running off the right side */
-.hero::before{content:"";position:absolute;z-index:-1;right:0;top:0;width:72%;height:112%;background:url(img/cloud-puffs.webp) -200px 0/1400px #B9DCE9;-webkit-mask:url(img/cloud-hero.webp) 0 0/100% 100%;mask:url(img/cloud-hero.webp) 0 0/100% 100%}
+.hero::before{content:"";position:absolute;z-index:-1;right:0;top:0;width:72%;height:112%;background:url(img/cloud-puffs.webp) -200px 0/1400px #FBFBF9;-webkit-mask:url(img/cloud-hero.webp) 0 0/100% 100%;mask:url(img/cloud-hero.webp) 0 0/100% 100%}
 
 /* Inner pages: loose cloud behind the title photo, then cloud, clear paper, cloud down the page */
-.title::before{content:"";position:absolute;z-index:-1;right:0;top:-92px;bottom:-70px;width:64%;background:url(img/cloud-puffs.webp) -200px 0/1400px #B9DCE9;-webkit-mask:url(img/cloud-hero.webp) 0 0/100% 100%;mask:url(img/cloud-hero.webp) 0 0/100% 100%}
+.title::before{content:"";position:absolute;z-index:-1;right:0;top:-92px;bottom:-70px;width:64%;background:url(img/cloud-puffs.webp) -200px 0/1400px #FBFBF9;-webkit-mask:url(img/cloud-hero.webp) 0 0/100% 100%;mask:url(img/cloud-hero.webp) 0 0/100% 100%}
 .inner .wall{padding-top:110px}
 .inner .wall>*,.inner .wall>.block:first-child{padding-block:88px}
-.inner .wall>:nth-child(odd){--blue:#C3E1EC}
+.inner .wall>:nth-child(odd){--blue:#FBFBF9}
 .inner .wall>:nth-child(even){margin-block:110px}
-.inner .wall>:nth-child(3){--blue:#A1CFE2;--drift:-520px}
+.inner .wall>:nth-child(3){--blue:#FBFBF9;--drift:-520px}
 .inner .wall>.stack:nth-child(even)::before{content:none}
-.band{--blue:#A1CFE2;--drift:-980px;background:none}
+.band{--blue:#FBFBF9;--drift:-980px;background:none}
 .inner .foot{margin-top:290px}
 
 /* Footer rises out of the page as a navy cloud */
 .foot{background:none;padding-top:88px}
-.foot::before{background:#0E1F2F;top:-190px;bottom:0;--drift:-700px;
+.foot::before{background:#103422;top:-190px;bottom:0;--drift:-700px;
   -webkit-mask:url(img/cloud-top.webp) var(--drift) 0/var(--wide) var(--edge) repeat-x,linear-gradient(#000,#000) 0 100%/100% calc(100% - var(--edge) + 1px) no-repeat;
   mask:url(img/cloud-top.webp) var(--drift) 0/var(--wide) var(--edge) repeat-x,linear-gradient(#000,#000) 0 100%/100% calc(100% - var(--edge) + 1px) no-repeat}
 
@@ -59,3 +59,31 @@ body{background-image:url(img/paper-ice.webp)}
   .inner .wall>:nth-child(even){margin-block:70px}
   .inner .foot{margin-top:200px}
 }
+
+/* Hero words: the phone heading ("From Urban Climbs to Wild Trails") on every screen */
+.hero .wide{display:none}
+.hero .small{display:block}
+.hero h1.small{line-height:1.02}
+.hero h1 :is(b,small){display:block;font-weight:400}
+.hero h1 small{font-size:.3em;line-height:1.3;letter-spacing:.03em;color:var(--moss)}
+
+/* v9: snowfield page, glacier white clouds */
+
+/* All headings deep forest (footer headings stay light on the green footer) */
+main :is(h1,h2,h3,h4){color:var(--forest)}
+
+/* Deep forest headings, moss buttons */
+main :is(h1,h2,h3,h4),.hero h1,.hero h1 :is(i,b){color:var(--forest)}
+.hero h1 small{color:var(--moss)}
+.btn,.next{background:var(--moss);color:var(--glacier)}
+.next small{color:#E4ECDD}
+.next::before{background:var(--glacier)}
+.btn:hover,.next:hover{background:var(--forest);color:var(--glacier)}
+/* Next up card in moss */
+.next{background:var(--moss);color:var(--glacier)}
+.next small{color:#E4ECDD}
+.next::before{background:var(--glacier)}
+.next:hover{background:var(--forest);color:var(--glacier)}
+
+/* What we offer panel titles in moss */
+main .panel h3{color:var(--moss)}

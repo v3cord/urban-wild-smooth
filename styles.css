@@ -51,10 +51,12 @@ h3{font-size:20px;font-weight:600;line-height:1.35}
 .hero h1 i{font-size:.27em;color:var(--moss)}
 .hero p{max-width:25em;margin:18px 0 28px;font-size:19px;color:var(--text)}
 .hero .small{display:none}
-.next{position:absolute;right:0;bottom:44px;display:flex;align-items:center;gap:28px;padding:14px 24px;border-radius:16px;background:#fbfbf9eb;font-weight:600;line-height:1.4;text-decoration:none}
+.next{position:absolute;right:0;bottom:44px;display:flex;align-items:center;gap:28px;padding:14px 24px;border-radius:16px;background:var(--forest);color:var(--glacier);font-weight:600;line-height:1.4;text-decoration:none}
 .next b{font-weight:600}
-.next::before{content:"";width:10px;height:10px;margin-right:-10px;border-radius:50%;background:var(--forest)}
+.next::before{content:"";width:10px;height:10px;margin-right:-10px;border-radius:50%;background:var(--lichen)}
 .next small,.kind{display:block;font-size:13px;font-weight:600;line-height:1.6;text-transform:uppercase;letter-spacing:.15em;color:var(--text)}
+.next small{color:var(--mist)}
+.next:hover{background:var(--basalt);color:var(--glacier)}
 
 /* Four ways in */
 .offer{padding-top:72px}
